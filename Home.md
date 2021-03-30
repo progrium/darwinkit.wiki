@@ -1,4 +1,4 @@
-Welcome to the macdriver wiki!
+Welcome to the macdriver wiki! Please contribute!
 
 ### Table of Contents
 
