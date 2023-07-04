@@ -1,26 +1,26 @@
-Crash Course in MacDriver
+**Crash Course in MacDriver**
 
-What is it?
+**What is it?**
 <br>A translation layer between Objective-C and Go.
 
-Why would I use it?
+**Why would I use it?**
 - You really like the Go language
 - You want to write Mac OS software
 - You want to use the Appkit framework that Cocoa developers love
 
-Who can use it?
+**Who can use it?**
 <br>Anyone from hobbiest to commercial software companies.
 
-System Requirements?
+**System Requirements?**
 - Mac OS: the newer the better (I use Mac OS 12.3)
 - Go: a recent version (I use version 1.20)
 
-Where do I find documentation?
+**Where do I find documentation?**
 <br>Good question. There isn't much yet. You can take the Cocoa API and figure out how they look in MacDriver by following these suggestions:
 - Class methods: Classname_methodname()
 - Instance methods: Usually you can put the named arguments together and add an underscore. Sometimes you need to add an underscore at the end. Example: NSUserDefaults' setObject: forKey: would become SetObject_ForKey(). 
 
-Quick Tutorial:
+**Quick Tutorial:**
 <br>Create a new folder, call it program.
 <br>Inside the program folder create a new file called main.go.
 <br>Enter this code into the main.go file:
