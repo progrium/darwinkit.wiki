@@ -4,7 +4,6 @@
 MacDriver takes Objective-c code and wraps it into C.  
 Then it wraps the C code into Go.  
 So it looks like this: Objective-c -> C -> Go  
-
 This wrapping magic is brought to you by the Cgo package in Go.
 
 This example program demonstrates what wrapping code looks like:
