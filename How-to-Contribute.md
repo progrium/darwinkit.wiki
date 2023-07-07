@@ -82,6 +82,8 @@ If you look inside these files you should see descriptions of the methods in the
 Inside of the macschema folder that was created by the git command run `git pull` followed by `make`.  
 This will retrieve changes on github and recreate the binary.  
 
+**MacDriver Setup**
+
 <u>Implementing Changes</u>  
 If you don't already have MacDriver downloaded on your computer or if you want to fetch the latest version you can run this command:  
 `git clone https://github.com/progrium/macdriver.git`  
