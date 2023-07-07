@@ -110,3 +110,93 @@ type NSSlider struct {
 	gen_NSSlider
 }
 ```
+
+<u>Testing Changes</u>  
+After implementing the changes to MacDriver it is now time to test them.  
+This program below is a small starter program. It only displays a window.  
+You can change it to test your class.  
+
+```
+package main
+
+import "github.com/progrium/macdriver/cocoa"
+import "github.com/progrium/macdriver/objc"
+
+func main() {
+
+	app := cocoa.NSApp_WithDidLaunch(func(n objc.Object) {
+		win := cocoa.NSWindow_New()
+		win.SetTitle("Hello world")
+		win.MakeKeyAndOrderFront(nil)
+	})
+
+	app.SetActivationPolicy(cocoa.NSApplicationActivationPolicyRegular)
+	app.ActivateIgnoringOtherApps(true)
+	app.Run()
+}
+```
+
+This should do as a starting point for testing the NSSlider class:  
+
+```
+package main
+
+import "github.com/progrium/macdriver/cocoa"
+import "github.com/progrium/macdriver/objc"
+import "github.com/progrium/macdriver/core"
+
+
+func main() {
+
+	app := cocoa.NSApp_WithDidLaunch(func(n objc.Object) {
+		win := cocoa.NSWindow_New()
+		win.SetTitle("NSSlider")
+
+		/* NSSlider code */
+		rect := core.NSMakeRect(10, 50, 70, 20)
+		slider := cocoa.NSSlider_alloc()
+		slider.InitWithFrame__asNSControl(rect)
+		win.ContentView().AddSubview(slider)
+		
+		win.MakeKeyAndOrderFront(nil)
+	})
+
+	app.SetActivationPolicy(cocoa.NSApplicationActivationPolicyRegular)
+	app.ActivateIgnoringOtherApps(true)
+	app.Run()
+}
+```
+
+Create a new folder called program.
+Create a new file called main.go.  
+Copy and paste the program above into main.go.  
+Set up a Go module by running this command: go mod init program  
+Open the go.mod file and add these two lines to the end of the file:  
+
+require github.com/progrium/macdriver v0.4.0  
+replace github.com/progrium/macdriver => <path to your Git downloaded MacDriver folder>   
+
+You need to replace "<path to your Git downloaded MacDriver folder>" with your folder's actual path.  
+The last path component should be "macdriver".  
+Example: replace github.com/progrium/macdriver => Users/yourname/MacDriver-git/macdriver   
+
+Note: the "v0.4.0" text should be changed to reflect the most recent tag for MacDriver.  
+You can find this information in the github page for MacDriver by clicking on "tags".  
+
+Then run these commands to run the program: go run main.go  
+
+This should be what you see:  
+<img width="212" alt="image" src="https://github.com/progrium/macdriver/assets/19289541/3d83adbb-f80e-463f-849b-e522420ca7b8">
+
+**How To Submit Your Code For Review**  
+If you are new to the world of creating forks of projects and creating pull requests I suggest watching this quick video on how to do this in Github: https://www.youtube.com/watch?v=nT8KGYVurIU  
+
+Here is some additional information on how to create a pull request: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request  
+
+The basics are you create a fork of the MacDriver repo.  
+You then make the changes you want in your own repo.  
+Then you create a pull request in Github.  
+What happens next would be up to the maintainer.  
+
+Last Updated: 7-7-2023
+
