@@ -1,7 +1,9 @@
 # How to Contribute
 
 **Overview**  
-MacDriver takes Objective-c code and wraps it into C. Then it wraps the C code into Go. So it looks like this: Objective-c -> C -> Go
+MacDriver takes Objective-c code and wraps it into C.  
+Then it wraps the C code into Go.  
+So it looks like this: Objective-c -> C -> Go  
 
 This wrapping magic is brought to you by the Cgo package in Go.
 
@@ -35,7 +37,7 @@ func main() {
 }
 ```
 
-To run this program use this command: go run filename.go  
+To run this program use this command: `go run filename.go`  
 It will print a date and after that "Hello from Go".  
 
 
@@ -53,8 +55,8 @@ The gen command comes with MacDriver. More info on both below.
 Open the Terminal application.  
 Change directories to a location you want to store MacSchema.  
 Run this command to download the program: `git clone https://github.com/progrium/macschema`  
-Enter the macschema folder by using this command: cd macschema  
-Then you would build it using this command: make  
+Enter the macschema folder by using this command: `cd macschema`  
+Then you would build it using this command: `make`  
 The binary will be located in the local/bin folder.  
 
 <u>Running MacSchema</u>  
@@ -63,7 +65,7 @@ We want to create a new schema file so we would use the pull command to pull get
 In this example we will using the Appkit framework's class NSSlider.  
 The format for the pull command will be: `macschema pull <framework>/<class> --show`  
 Before we start we need to create two folders that MacSchema will be using: api and doc.  
-In the terminal you can use this command to create the folders: mkdir api doc  
+In the terminal you can use this command to create the folders: `mkdir api doc`  
 Execute this command to have MacSchema create the schema files: `<path to binary>/macschema pull appkit/nsslider --show`  
 The easy way to get the path to macschema is drag the binary file onto the terminal application.  
 When the command is executed a lot of output will be displayed.  
@@ -78,12 +80,12 @@ Inside the appkit folder is will be several json files.
 If you look inside these files you should see descriptions of the methods in the NSSlider class.  
 
 <u>Updating MacSchema</u>  
-Inside of the macschema folder that was created by the git command run "git pull" followed by "make" .  
+Inside of the macschema folder that was created by the git command run `git pull` followed by `make`.  
 This will retrieve changes on github and recreate the binary.  
 
 <u>Implementing Changes</u>  
 If you don't already have MacDriver downloaded on your computer or if you want to fetch the latest version you can run this command:  
-git clone https://github.com/progrium/macdriver.git  
+`git clone https://github.com/progrium/macdriver.git`  
 Once all the work that MacSchema did is done you need to have MacDriver load the schema file for the class.  
 Open the file macdriver/gen/cmd/gen.go.  
 In the file are three groups of loadFile() calls: Foundation, Appkit, and Webkit.  
@@ -170,20 +172,20 @@ func main() {
 Create a new folder called program.
 Create a new file called main.go.  
 Copy and paste the program above into main.go.  
-Set up a Go module by running this command: go mod init program  
+Set up a Go module by running this command: `go mod init program`  
 Open the go.mod file and add these two lines to the end of the file:  
 
-`require github.com/progrium/macdriver v0.4.0  `
+`require github.com/progrium/macdriver v0.4.0`  
 `replace github.com/progrium/macdriver => <path to your Git downloaded MacDriver folder>`   
 
 You need to replace `<path to your Git downloaded MacDriver folder>` with your folder's actual path.  
 The last path component should be "macdriver".  
-Example: replace github.com/progrium/macdriver => Users/yourname/MacDriver-git/macdriver   
+Example: `replace github.com/progrium/macdriver => Users/yourname/MacDriver-git/macdriver`   
 
 Note: the "v0.4.0" text should be changed to reflect the most recent tag for MacDriver.  
 You can find this information in the github page for MacDriver by clicking on "tags".  
 
-Then run these commands to run the program: go run main.go  
+Then run these commands to run the program: `go run main.go`  
 
 This should be what you see:  
 <img width="212" alt="image" src="https://github.com/progrium/macdriver/assets/19289541/3d83adbb-f80e-463f-849b-e522420ca7b8">
