@@ -1,5 +1,3 @@
-# How to Contribute
-
 **Overview**  
 MacDriver takes Objective-c code and wraps it into C.  
 Then it wraps the C code into Go.  
