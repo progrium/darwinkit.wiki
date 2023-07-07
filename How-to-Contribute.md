@@ -1,4 +1,4 @@
-# Maintainer Information
+# How to Contribute
 
 **Overview**  
 MacDriver takes Objective-c code and wraps it into C. Then it wraps the C code into Go. So it looks like this: Objective-c -> C -> Go
@@ -27,7 +27,7 @@ import "C"  // Import the Cgo pseudo package
 /* The Go implementation of the function */
 func NSLog(message string) {
 	cMessage := C.CString(message) // Translate from Go string to C string
-	C.nslog(cMessage)  			 // Send the message to the C function
+	C.nslog(cMessage)  	       // Send the message to the C function
 }
 
 func main() {
@@ -42,8 +42,8 @@ It will print a date and after that "Hello from Go".
 **How Code In Wrapped**  
 Code wrapping is automated by using a program called Macschema.  
 It generates a JSON file (referred to as a schema) by using online documentation.  
-Then this schema file is generated into wrapped code using the gen command.
-Macschema can be found here: https://github.com/progrium/macschema   
+Then this schema file is generated into wrapped code using the gen command.  
+Macschema can be found here: https://github.com/progrium/macschema  
 The gen command comes with MacDriver. More info on both below.  
 
 
@@ -52,7 +52,7 @@ The gen command comes with MacDriver. More info on both below.
 <u>Building MacSchema</u>  
 Open the Terminal application.  
 Change directories to a location you want to store MacSchema.  
-Run this command to download the program: git clone https://github.com/progrium/macschema  
+Run this command to download the program: `git clone https://github.com/progrium/macschema`  
 Enter the macschema folder by using this command: cd macschema  
 Then you would build it using this command: make  
 The binary will be located in the local/bin folder.  
@@ -61,10 +61,10 @@ The binary will be located in the local/bin folder.
 The format for running MacSchema is macschema <command>.  
 We want to create a new schema file so we would use the pull command to pull get information on a certain class.  
 In this example we will using the Appkit framework's class NSSlider.  
-The format for the pull command will be: macschema pull <framework>/<class> --show  
+The format for the pull command will be: `macschema pull <framework>/<class> --show`  
 Before we start we need to create two folders that MacSchema will be using: api and doc.  
 In the terminal you can use this command to create the folders: mkdir api doc  
-Execute this command to have MacSchema create the schema files: <path to binary>/macschema pull appkit/nsslider --show  
+Execute this command to have MacSchema create the schema files: `<path to binary>/macschema pull appkit/nsslider --show`  
 The easy way to get the path to macschema is drag the binary file onto the terminal application.  
 When the command is executed a lot of output will be displayed.  
 Once it is done the folder api and doc will contain files.  
@@ -92,14 +92,14 @@ The exact location in the group may take some experimenting to get right sometim
 Other times adding the loadFile() call to the end of the group should be fine (remember the comma at the end).  
 Next we take the file nsslider.objc.json from our api/appkit folder and copy it into MacDriver's api/appkit folder.  
 In the terminal set the current directory to the root level of the macdriver folder.  
-Run this command: go run ./gen/cmd  
+Run this command: `go run ./gen/cmd`  
 This will load the new schema.  
 In the macdriver/cocoa folder there is a file called cocoa_objc.gen.go.   
 This file contains the generated wrappings for Cocoa classes.  
 It will now contain the wrapping for the NSSlider class in addition to the many other wrapped classes.  
 In this same folder there are files that have a name of a class as their file name.   
 They contain a struct for the class and can contain methods too.  
-The struct must have an anonymous field that has this name format: gen_<Class name>  
+The struct must have an anonymous field that has this name format: `gen_<Class name>`  
 There is also where changes to a method can be placed.  
 Create a new file called NSSlider.go.  
 Add this code to the file:  
@@ -173,10 +173,10 @@ Copy and paste the program above into main.go.
 Set up a Go module by running this command: go mod init program  
 Open the go.mod file and add these two lines to the end of the file:  
 
-require github.com/progrium/macdriver v0.4.0  
-replace github.com/progrium/macdriver => <path to your Git downloaded MacDriver folder>   
+`require github.com/progrium/macdriver v0.4.0  `
+`replace github.com/progrium/macdriver => <path to your Git downloaded MacDriver folder>`   
 
-You need to replace "<path to your Git downloaded MacDriver folder>" with your folder's actual path.  
+You need to replace `<path to your Git downloaded MacDriver folder>` with your folder's actual path.  
 The last path component should be "macdriver".  
 Example: replace github.com/progrium/macdriver => Users/yourname/MacDriver-git/macdriver   
 
