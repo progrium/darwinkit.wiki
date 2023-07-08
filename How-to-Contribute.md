@@ -192,6 +192,8 @@ This should be what you see:
 **How To Submit Your Code For Review**  
 If you are new to the world of creating forks of projects and creating pull requests I suggest watching this quick video on how to do this in Github: https://www.youtube.com/watch?v=nT8KGYVurIU  
 
+You will probably need to setup token authentication too. This video should be helpful on how to do this: https://www.youtube.com/watch?v=W9zTttHeoHk
+
 Here is some additional information on how to create a pull request: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request  
 
 The basics are you create a fork of the MacDriver repo.  
