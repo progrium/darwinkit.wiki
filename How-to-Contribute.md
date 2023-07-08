@@ -156,7 +156,7 @@ func main() {
 		/* NSSlider code */
 		rect := core.NSMakeRect(10, 50, 70, 20)
 		slider := cocoa.NSSlider_alloc()
-		slider.InitWithFrame__asNSControl(rect)
+		slider.InitWithFrame_AsNSView(rect)
 		win.ContentView().AddSubview(slider)
 		
 		win.MakeKeyAndOrderFront(nil)
