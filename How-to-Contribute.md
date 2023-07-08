@@ -57,7 +57,7 @@ Then you would build it using this command: `make`
 The binary will be located in the local/bin folder.  
 
 <u>Running MacSchema</u>  
-The format for running MacSchema is macschema <command>.  
+The format for running MacSchema is `macschema <command>`.  
 We want to create a new schema file so we would use the pull command to pull get information on a certain class.  
 In this example we will using the Appkit framework's class NSSlider.  
 The format for the pull command will be: `macschema pull <framework>/<class> --show`  
