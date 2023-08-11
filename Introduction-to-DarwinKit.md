@@ -77,7 +77,7 @@ Open the go.mod file and add these two lines to the end of the file:
 	require github.com/progrium/macdriver v0.5.0  
 	replace github.com/progrium/macdriver => <path to your Git downloaded macdriver folder>  
 
-You need to replace <path to your Git downloaded MacDriver folder> with your folder's actual path.  
+You need to replace "path to your Git downloaded macdriver folder" with your folder's actual path.  
 The easy way to do this is to drag your folder to the Terminal's window. This will display the full path.   
 Then copy and paste the full path into the go.mod file.  
 
