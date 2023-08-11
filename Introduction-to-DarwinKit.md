@@ -12,6 +12,7 @@ DarwinKit is a new implementation of Go bindings for Apple's frameworks. It allo
 - The cocoa package is now called appkit 
 - The core package is now called foundation
 - New convenience API like NSWindow's NewWindowWithSize and NSButton's NewButtonWithTitle. See file appkit_custom.go for more information.
+- "NS" prefix dropped from classes' and functions' name.
 
 ### Issues
 - As of this time DarwinKit is not complete yet
