@@ -11,3 +11,4 @@ Welcome to the macdriver wiki! Please contribute!
  * [Embedding Objective-C in Go](EmbeddingObjectiveC)
  * [How to Add Types](HowToAddTypes)
  * [Maintainers Guide](MaintainersGuide)
+ * [Introduction to DarwinKit](https://github.com/progrium/macdriver/wiki/Introduction-to-DarwinKit)
