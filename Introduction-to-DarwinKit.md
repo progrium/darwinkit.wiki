@@ -24,7 +24,7 @@ DarwinKit is a new implementation of Go bindings for Apple's frameworks. It allo
 In the Terminal go to a folder you would like to store DarwinKit.  
 Then enter these commands to download the source code:   
 - git clone https://github.com/progrium/macdriver.git
-- git checkout darwinkit
+<!-- - git checkout darwinkit -->
 
 <u>Setup An Example Program</u>    
 Create a new file called main.go.  
@@ -92,6 +92,6 @@ You should see this window appear if all was successful:
 
 If there are any issues with this documentation please create a new issue about it.  
   
-Last updated: 8-11-2023  
+Last updated: 12-10-2023  
 
 
