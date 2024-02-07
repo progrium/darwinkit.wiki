@@ -104,8 +104,8 @@ window stay open for subsequent drags.<br>
 </li>
 <li>In the Attributes window scroll down to the View section.</li>
 <li>In the Tag field enter 1.<br>
-<img moz-do-not-send="true" src="formatted%20pictures/Tag.png"
-alt="Setting the tag" height="175" width="361"><br>
+<img alt="Setting the tag" height="175" width="361" src="https://github.com/progrium/macdriver/assets/19289541/cb1f4ce2-2ced-4438-9c5c-3c2825f4ce72">
+<br>
 <br>
 </li>
 <li>Do the same thing for the push button except enter 2 this
@@ -119,12 +119,11 @@ charset=UTF-8">
 <style type="text/css">
 @page { size: 8.5in 11in; margin: 0.79in }
 p { line-height: 115%; margin-bottom: 0.1in; background: transparent</style>Click
-
-
 on the window's title bar.<br>
 <img moz-do-not-send="true"
-src="formatted%20pictures/WindowTitlebar.png" alt="Window's
-ttilebar" height="216" width="432"><br>
+src="https://github.com/progrium/macdriver/assets/19289541/79058f16-4b5a-4807-a9f6-0b2e6ed64041" alt="Window's
+ttilebar" height="216" width="432">
+<br>
 <style type="text/css"></style> </li>
 <li>
 <p style="line-height: 100%; margin-bottom: 0in">In the
@@ -132,8 +131,9 @@ Attributes window under the Window selection enter "My Go
 Application" in the Title section. This will set the window's
 title to "My Go Application".<br>
 <img moz-do-not-send="true"
-src="formatted%20pictures/SetWindowTitle.png" alt="Set the
-window title" height="276" width="316"><br>
+src="https://github.com/progrium/macdriver/assets/19289541/cbf8b367-e48a-4e91-84db-1f70688dd2be" alt="Set the
+window title" height="276" width="316">
+<br>
 </p>
 </li>
 <li>
@@ -149,112 +149,96 @@ button.</p>
 <li>In the Attributes window in the Title field set the button's
 title to "Push".<br>
 <img moz-do-not-send="true"
-src="formatted%20pictures/HowWindowShouldLook.png" alt="How
-the window should look" height="156" width="357"><br>
+src="https://github.com/progrium/macdriver/assets/19289541/9448540f-3270-4f25-b993-6c28d08049c2" alt="How
+the window should look" height="156" width="357">
+<br>
 <br>
 </li>
 <li>Create a new empty file called main.go.</li>
 <li>Save this file in the same folder as the xib file.&nbsp;</li>
 <li>Copy and paste this code into the file:<br>
 <br>
-// File: main.go<br>
-// Description: Uses a NIB file to display the interface<br>
-// Run directions: go run main.go<br>
-<br>
-package main<br>
-<br>
-import (<br>
-&nbsp;&nbsp;&nbsp; "fmt"<br>
-&nbsp;&nbsp;&nbsp; "os"<br>
-&nbsp;&nbsp;&nbsp; "github.com/progrium/macdriver/macos/appkit"<br>
-&nbsp;&nbsp;&nbsp; f
-"github.com/progrium/macdriver/macos/foundation"<br>
-&nbsp;&nbsp;&nbsp; "github.com/progrium/macdriver/objc"<br>
-&nbsp;&nbsp;&nbsp; "github.com/progrium/macdriver/helper/action"<br>
-&nbsp;&nbsp;&nbsp; "unsafe"<br>
-)<br>
-<br>
-// used by both main() and doButton()<br>
-var textField appkit.TextField<br>
-<br>
-func main() {<br>
-&nbsp;&nbsp;&nbsp; // setup the application<br>
-&nbsp;&nbsp;&nbsp; app := appkit.Application_SharedApplication()<br>
-&nbsp;&nbsp;&nbsp;
-app.SetActivationPolicy(appkit.ApplicationActivationPolicyRegular)<br>
-&nbsp;&nbsp;&nbsp; app.ActivateIgnoringOtherApps(true)<br>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <br>
-&nbsp;&nbsp;&nbsp; // get the nib file's data<br>
-&nbsp;&nbsp;&nbsp; godata, err := os.ReadFile("MainMenu.nib")<br>
-&nbsp;&nbsp;&nbsp; handleError(err != nil, "Failed to load nib
-file")<br>
-&nbsp;&nbsp;&nbsp; myNib :=
-appkit.NewNibWithNibDataBundle(godata, nil)<br>
-&nbsp;&nbsp;&nbsp; <br>
-&nbsp;&nbsp;&nbsp; // obtain all root level objects from the nib
-file<br>
-&nbsp;&nbsp;&nbsp; var myObjects = f.Array_Array()<br>
-&nbsp;&nbsp;&nbsp; status :=
-myNib.InstantiateWithOwnerTopLevelObjects(nil,
-unsafe.Pointer(&amp;myObjects))<br>
-&nbsp;&nbsp;&nbsp; handleError(status == false, "Failed to
-instantiate nib file")<br>
-<br>
-&nbsp;&nbsp;&nbsp; // find the window and display it<br>
-&nbsp;&nbsp;&nbsp; // assumes there is only one window object at
-the root level<br>
-&nbsp;&nbsp;&nbsp; var i uint<br>
-&nbsp;&nbsp;&nbsp; var mainWindow appkit.Window<br>
-&nbsp;&nbsp;&nbsp; for i = 0; i &lt; myObjects.Count(); i++ {<br>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; theObject :=
-myObjects.ObjectAtIndex(i)<br>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if
-theObject.IsKindOfClass(objc.GetClass("NSWindow")) {<br>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
-mainWindow = appkit.WindowFrom(theObject.Ptr())<br>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
-mainWindow.OrderFront(nil)<br>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; break<br>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
-&nbsp;&nbsp;&nbsp; }<br>
-<br>
-&nbsp;&nbsp;&nbsp; // if the window was not found<br>
-&nbsp;&nbsp;&nbsp; handleError(mainWindow.IsNil(), "Failed to
-find the window object")<br>
-<br>
-&nbsp;&nbsp;&nbsp; // setup the button<br>
-&nbsp;&nbsp;&nbsp; aButton :=
-mainWindow.ContentView().ViewWithTag(1)<br>
-&nbsp;&nbsp;&nbsp; handleError(aButton.IsNil(), "Failed to find
-the button object")<br>
-&nbsp;&nbsp;&nbsp; action.Set(appkit.ButtonFrom(aButton.Ptr()),
-doButton)<br>
-<br>
-&nbsp;&nbsp;&nbsp; // setup the textfield<br>
-&nbsp;&nbsp;&nbsp; textFieldView :=
-mainWindow.ContentView().ViewWithTag(2)<br>
-&nbsp;&nbsp;&nbsp; handleError(textFieldView.IsNil(), "Failed to
-find the textfield object")<br>
-&nbsp;&nbsp;&nbsp; textField =
-appkit.TextFieldFrom(textFieldView.Ptr())<br>
-<br>
-&nbsp;&nbsp;&nbsp; // start the main loop<br>
-&nbsp;&nbsp;&nbsp; app.Run()<br>
-}<br>
-<br>
-// handles any error situations<br>
-func handleError(isProblem bool, errorMessage string) {<br>
-&nbsp;&nbsp;&nbsp; if isProblem == true {<br>
-&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; panic(errorMessage)<br>
-&nbsp;&nbsp;&nbsp; }<br>
-}<br>
-<br>
-// called when the user pushes the button<br>
-func doButton(sender objc.Object) {<br>
-&nbsp;&nbsp;&nbsp; fmt.Println("button pushed")<br>
-&nbsp;&nbsp;&nbsp; textField.SetStringValue("You pushed the
-button")<br>
-}<br>
+<pre>
+
+// File: main.go
+// Description: Uses a NIB file to display the interface
+// Run directions: go run main.go
+
+package main
+
+import (
+	"fmt"
+	"os"
+	"github.com/progrium/macdriver/macos/appkit"
+	f "github.com/progrium/macdriver/macos/foundation"
+	"github.com/progrium/macdriver/objc"
+	"github.com/progrium/macdriver/helper/action"
+	"unsafe"
+)
+
+// used by both main() and doButton()
+var textField appkit.TextField
+
+func main() {
+	// setup the application
+	app := appkit.Application_SharedApplication()
+	app.SetActivationPolicy(appkit.ApplicationActivationPolicyRegular)
+	app.ActivateIgnoringOtherApps(true)
+
+	// get the nib file's data
+	godata, err := os.ReadFile("MainMenu.nib")
+	handleError(err != nil, "Failed to load nib file")
+	myNib := appkit.NewNibWithNibDataBundle(godata, nil)
+
+	// obtain all root level objects from the nib file
+	var myObjects = f.Array_Array()
+	status := myNib.InstantiateWithOwnerTopLevelObjects(nil, unsafe.Pointer(&myObjects))
+	handleError(status == false, "Failed to instantiate nib file")
+
+	// find the window and display it
+	// assumes there is only one window object at the root level
+	var i uint
+	var mainWindow appkit.Window
+	for i = 0; i < myObjects.Count(); i++ {
+		theObject := myObjects.ObjectAtIndex(i)
+		if theObject.IsKindOfClass(objc.GetClass("NSWindow")) {
+			mainWindow = appkit.WindowFrom(theObject.Ptr())
+			mainWindow.OrderFront(nil)
+			break
+		}
+	}
+
+	// if the window was not found
+	handleError(mainWindow.IsNil(), "Failed to find the window object")
+
+	// setup the button
+	aButton := mainWindow.ContentView().ViewWithTag(1)
+	handleError(aButton.IsNil(), "Failed to find the button object")
+	action.Set(appkit.ButtonFrom(aButton.Ptr()), doButton)
+
+	// setup the textfield
+	textFieldView := mainWindow.ContentView().ViewWithTag(2)
+	handleError(textFieldView.IsNil(), "Failed to find the textfield object")
+	textField = appkit.TextFieldFrom(textFieldView.Ptr())
+
+	// start the main loop
+	app.Run()
+}
+
+// handles any error situations
+func handleError(isProblem bool, errorMessage string) {
+	if isProblem == true {
+		panic(errorMessage)
+	}
+}
+
+// called when the user pushes the button
+func doButton(sender objc.Object) {
+	fmt.Println("button pushed")
+	textField.SetStringValue("You pushed the button")
+}
+
+</pre>
 <br>
 <br>
 </li>
@@ -280,8 +264,9 @@ go run main.go</li>
 </ol>
 Congratulations! You have finished making your application.<br>
 <br>
-<img moz-do-not-send="true" src="formatted%20pictures/EndResult.png"
-alt="The end result" height="194" width="422"><br>
+<img moz-do-not-send="true" src="https://github.com/progrium/macdriver/assets/19289541/359894c5-eb5e-4557-815c-af9df12403ca"
+alt="The end result" height="194" width="422">
+<br>
 <br>
 <br>
 <u><br>
