@@ -239,14 +239,12 @@ func doButton(sender objc.Object) {
 }
 
 </pre>
-<br>
-<br>
 </li>
 <li>Open the Terminal application.</li>
 <li>cd to the folder that contains all the project files.<br>
 </li>
 <li>Run this command to setup the program:<br>
-go mod init program</li>
+<pre>go mod init program</pre></li>
 <li>Then open the file go.mod and add these lines to the end of
 the file:<br>
 require github.com/progrium/macdriver v0.5.0&nbsp; <br>
@@ -258,16 +256,14 @@ there is at least one space between the '=&gt;' and the start of
 your path.</li>
 <li>Convert the MainMenu.xib file to a nib file using this
 command:<br>
-ibtool --compile MainMenu.nib MainMenu.xib</li>
+<pre>ibtool --compile MainMenu.nib MainMenu.xib</pre></li>
 <li>Now you will run this program using this command:<br>
-go run main.go</li>
+<pre>go run main.go</pre></li>
 </ol>
 Congratulations! You have finished making your application.<br>
 <br>
 <img moz-do-not-send="true" src="https://github.com/progrium/macdriver/assets/19289541/359894c5-eb5e-4557-815c-af9df12403ca"
 alt="The end result" height="194" width="422">
-<br>
-<br>
 <br>
 <u><br>
 Issues<br>
@@ -278,10 +274,7 @@ developer directory '/Library/Developer/CommandLineTools' is a
 command line tools instance<br>
 <br>
 Run this command to fix this problem:<br>
-sudo xcode-select -s /Applications/Xcode.app/Contents/Developer<br>
-<br>
-<br>
-<u></u>
+<pre>sudo xcode-select -s /Applications/Xcode.app/Contents/Developer</pre><br>
 <p><u>How the Program Works</u></p>
 <p>The root level of the nib file contains four items, File's Owner,
 First Responder, Application, and the window we created. The Nib
