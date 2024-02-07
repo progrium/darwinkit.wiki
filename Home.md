@@ -12,3 +12,4 @@ Welcome to the macdriver wiki! Please contribute!
  * [How to Add Types](HowToAddTypes)
  * [Maintainers Guide](MaintainersGuide)
  * [Introduction to DarwinKit](https://github.com/progrium/macdriver/wiki/Introduction-to-DarwinKit)
+ * [How to use nib files with DarwinKit](https://github.com/progrium/macdriver/wiki/How-to-use-nib-files-with-DarwinKit)
