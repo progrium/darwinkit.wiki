@@ -1,0 +1,321 @@
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+</head>
+<body>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<p style="line-height: 100%; margin-bottom: 0in">
+<meta name="generator" content="LibreOffice 7.5.3.2 (MacOSX)">
+<style type="text/css">
+@page { size: 8.5in 11in; margin: 0.79in }
+p { line-height: 115%; margin-bottom: 0.1in; background: transparent }</style><u><br>
+</u><u>Assumptions made in this tutorial</u><br>
+</p>
+<ul>
+<li>Have Xcode installed</li>
+<li>Have DarwinKit installed<br>
+</li>
+<li>Running Mac OS</li>
+</ul>
+<p><br>
+<u>System Requirements</u><br>
+</p>
+<ul>
+<li>Xcode version: unknown<br>
+</li>
+<li>Mac OS version: unknown<br>
+</li>
+<li>Go version: 1.18 or higher</li>
+<li>DarwinKit: commit 6a98f82290e53bc5d82cb59436644f705156d7cb or
+higher<br>
+</li>
+</ul>
+<p><br>
+Do you like to program in Go? <br>
+Do you want to make programs for Mac OS? <br>
+Do you want your applications to be disk space and RAM efficient?<br>
+Do you want to use the AppKit framework to make your application's
+GUI? <br>
+Do you want to create an user interface with drag and drop ease?</p>
+<p>If you said yes to these questions then you are in the right
+place.<br>
+</p>
+<p>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+</p>
+<p>
+<title></title>
+<meta name="generator" content="LibreOffice 7.5.3.2 (MacOSX)">
+<style type="text/css">
+@page { size: 8.5in 11in; margin: 0.79in }
+p { line-height: 115%; margin-bottom: 0.1in; background: transparent }
+</style> </p>
+<p style="line-height: 100%; margin-bottom: 0in"> With DarwinKit you
+can create full Mac OS applications. There is no need to use code
+to create the user interface. You can use nib files and Xcode to
+create them. This tutorial will take you step by step thru the
+application creation process.<br>
+</p>
+<p style="line-height: 100%; margin-bottom: 0in"><font size="+1"><u>Directions:</u></font><br>
+</p>
+<p></p>
+<ol>
+<li>Start Xcode.</li>
+<li>Create a new empty XIB file by going to File -&gt; New -&gt;
+macOS-&gt; User Interface -&gt; Empty.<br>
+<img width="613" alt="NewXIB" src="https://github.com/progrium/macdriver/assets/19289541/29a136e8-d0ae-4b70-aaef-06f4dfe3dc49">
+
+<br>
+<br>
+</li>
+<li>Push the Next button and save the file as MainMenu.xib.</li>
+<li>Show the library by going to View-&gt;Show Library.<br>
+
+<img width="433" alt="Show Library" src="https://github.com/progrium/macdriver/assets/19289541/bd684363-545b-4383-9e97-316ba518f658">
+
+<br>
+<br>
+</li>
+<li>In the search field at the top enter "window".<br>
+<img height="471" width="731" alt="Searching for a window" src="https://github.com/progrium/macdriver/assets/19289541/9d326dd1-95ee-4340-8346-934dc35a847f">
+<br>
+<br>
+</li>
+<li>Drag this window object to the middle of the window while
+holding down the Option key.<br>
+<img height="475" width="734" alt="Adding a
+window" src="https://github.com/progrium/macdriver/assets/19289541/963a10e8-0d6e-47d5-943a-685fe4b50da9">
+<br>
+Note: Holding down the Option key initially makes the Library
+window stay open for subsequent drags.<br>
+<br>
+</li>
+<li>Next search for a push button.</li>
+<li>Drag this control to the window.</li>
+<li>Then find a textfield and drag it onto the window.<br>
+</li>
+<li>You may close the Library window now if you wish.</li>
+<li>Click on the textfield to select it. <br>
+</li>
+<li>Click on this button to show the Attributes Inspector.<br>
+<img height="343" width="326" alt="Attribute Inspector button" src="https://github.com/progrium/macdriver/assets/19289541/945d6858-0623-48c2-9b0c-0ba89875268e">
+<br>
+<br>
+</li>
+<li>In the Attributes window scroll down to the View section.</li>
+<li>In the Tag field enter 1.<br>
+<img moz-do-not-send="true" src="formatted%20pictures/Tag.png"
+alt="Setting the tag" height="175" width="361"><br>
+<br>
+</li>
+<li>Do the same thing for the push button except enter 2 this
+time.
+<meta http-equiv="content-type" content="text/html;
+charset=UTF-8">
+</li>
+<li>
+<title></title>
+<meta name="generator" content="LibreOffice 7.5.3.2 (MacOSX)">
+<style type="text/css">
+@page { size: 8.5in 11in; margin: 0.79in }
+p { line-height: 115%; margin-bottom: 0.1in; background: transparent</style>Click
+
+
+on the window's title bar.<br>
+<img moz-do-not-send="true"
+src="formatted%20pictures/WindowTitlebar.png" alt="Window's
+ttilebar" height="216" width="432"><br>
+<style type="text/css"></style> </li>
+<li>
+<p style="line-height: 100%; margin-bottom: 0in">In the
+Attributes window under the Window selection enter "My Go
+Application" in the Title section. This will set the window's
+title to "My Go Application".<br>
+<img moz-do-not-send="true"
+src="formatted%20pictures/SetWindowTitle.png" alt="Set the
+window title" height="276" width="316"><br>
+</p>
+</li>
+<li>
+<title></title>
+<meta name="generator" content="LibreOffice 7.5.3.2 (MacOSX)">
+<style type="text/css">
+@page { size: 8.5in 11in; margin: 0.79in }
+p { line-height: 115%; margin-bottom: 0.1in; background: transparent }
+</style>
+<p style="line-height: 100%; margin-bottom: 0in"> Click on the
+button.</p>
+</li>
+<li>In the Attributes window in the Title field set the button's
+title to "Push".<br>
+<img moz-do-not-send="true"
+src="formatted%20pictures/HowWindowShouldLook.png" alt="How
+the window should look" height="156" width="357"><br>
+<br>
+</li>
+<li>Create a new empty file called main.go.</li>
+<li>Save this file in the same folder as the xib file.&nbsp;</li>
+<li>Copy and paste this code into the file:<br>
+<br>
+// File: main.go<br>
+// Description: Uses a NIB file to display the interface<br>
+// Run directions: go run main.go<br>
+<br>
+package main<br>
+<br>
+import (<br>
+&nbsp;&nbsp;&nbsp; "fmt"<br>
+&nbsp;&nbsp;&nbsp; "os"<br>
+&nbsp;&nbsp;&nbsp; "github.com/progrium/macdriver/macos/appkit"<br>
+&nbsp;&nbsp;&nbsp; f
+"github.com/progrium/macdriver/macos/foundation"<br>
+&nbsp;&nbsp;&nbsp; "github.com/progrium/macdriver/objc"<br>
+&nbsp;&nbsp;&nbsp; "github.com/progrium/macdriver/helper/action"<br>
+&nbsp;&nbsp;&nbsp; "unsafe"<br>
+)<br>
+<br>
+// used by both main() and doButton()<br>
+var textField appkit.TextField<br>
+<br>
+func main() {<br>
+&nbsp;&nbsp;&nbsp; // setup the application<br>
+&nbsp;&nbsp;&nbsp; app := appkit.Application_SharedApplication()<br>
+&nbsp;&nbsp;&nbsp;
+app.SetActivationPolicy(appkit.ApplicationActivationPolicyRegular)<br>
+&nbsp;&nbsp;&nbsp; app.ActivateIgnoringOtherApps(true)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; // get the nib file's data<br>
+&nbsp;&nbsp;&nbsp; godata, err := os.ReadFile("MainMenu.nib")<br>
+&nbsp;&nbsp;&nbsp; handleError(err != nil, "Failed to load nib
+file")<br>
+&nbsp;&nbsp;&nbsp; myNib :=
+appkit.NewNibWithNibDataBundle(godata, nil)<br>
+&nbsp;&nbsp;&nbsp; <br>
+&nbsp;&nbsp;&nbsp; // obtain all root level objects from the nib
+file<br>
+&nbsp;&nbsp;&nbsp; var myObjects = f.Array_Array()<br>
+&nbsp;&nbsp;&nbsp; status :=
+myNib.InstantiateWithOwnerTopLevelObjects(nil,
+unsafe.Pointer(&amp;myObjects))<br>
+&nbsp;&nbsp;&nbsp; handleError(status == false, "Failed to
+instantiate nib file")<br>
+<br>
+&nbsp;&nbsp;&nbsp; // find the window and display it<br>
+&nbsp;&nbsp;&nbsp; // assumes there is only one window object at
+the root level<br>
+&nbsp;&nbsp;&nbsp; var i uint<br>
+&nbsp;&nbsp;&nbsp; var mainWindow appkit.Window<br>
+&nbsp;&nbsp;&nbsp; for i = 0; i &lt; myObjects.Count(); i++ {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; theObject :=
+myObjects.ObjectAtIndex(i)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; if
+theObject.IsKindOfClass(objc.GetClass("NSWindow")) {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+mainWindow = appkit.WindowFrom(theObject.Ptr())<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;
+mainWindow.OrderFront(nil)<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; break<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; }<br>
+&nbsp;&nbsp;&nbsp; }<br>
+<br>
+&nbsp;&nbsp;&nbsp; // if the window was not found<br>
+&nbsp;&nbsp;&nbsp; handleError(mainWindow.IsNil(), "Failed to
+find the window object")<br>
+<br>
+&nbsp;&nbsp;&nbsp; // setup the button<br>
+&nbsp;&nbsp;&nbsp; aButton :=
+mainWindow.ContentView().ViewWithTag(1)<br>
+&nbsp;&nbsp;&nbsp; handleError(aButton.IsNil(), "Failed to find
+the button object")<br>
+&nbsp;&nbsp;&nbsp; action.Set(appkit.ButtonFrom(aButton.Ptr()),
+doButton)<br>
+<br>
+&nbsp;&nbsp;&nbsp; // setup the textfield<br>
+&nbsp;&nbsp;&nbsp; textFieldView :=
+mainWindow.ContentView().ViewWithTag(2)<br>
+&nbsp;&nbsp;&nbsp; handleError(textFieldView.IsNil(), "Failed to
+find the textfield object")<br>
+&nbsp;&nbsp;&nbsp; textField =
+appkit.TextFieldFrom(textFieldView.Ptr())<br>
+<br>
+&nbsp;&nbsp;&nbsp; // start the main loop<br>
+&nbsp;&nbsp;&nbsp; app.Run()<br>
+}<br>
+<br>
+// handles any error situations<br>
+func handleError(isProblem bool, errorMessage string) {<br>
+&nbsp;&nbsp;&nbsp; if isProblem == true {<br>
+&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; panic(errorMessage)<br>
+&nbsp;&nbsp;&nbsp; }<br>
+}<br>
+<br>
+// called when the user pushes the button<br>
+func doButton(sender objc.Object) {<br>
+&nbsp;&nbsp;&nbsp; fmt.Println("button pushed")<br>
+&nbsp;&nbsp;&nbsp; textField.SetStringValue("You pushed the
+button")<br>
+}<br>
+<br>
+<br>
+</li>
+<li>Open the Terminal application.</li>
+<li>cd to the folder that contains all the project files.<br>
+</li>
+<li>Run this command to setup the program:<br>
+go mod init program</li>
+<li>Then open the file go.mod and add these lines to the end of
+the file:<br>
+require github.com/progrium/macdriver v0.5.0&nbsp; <br>
+replace github.com/progrium/macdriver =&gt; &lt;path to your
+darwinkit folder&gt;&nbsp; <br>
+</li>
+<li>Fill in the path of your local repo in the last line. Be sure
+there is at least one space between the '=&gt;' and the start of
+your path.</li>
+<li>Convert the MainMenu.xib file to a nib file using this
+command:<br>
+ibtool --compile MainMenu.nib MainMenu.xib</li>
+<li>Now you will run this program using this command:<br>
+go run main.go</li>
+</ol>
+Congratulations! You have finished making your application.<br>
+<br>
+<img moz-do-not-send="true" src="formatted%20pictures/EndResult.png"
+alt="The end result" height="194" width="422"><br>
+<br>
+<br>
+<u><br>
+Issues<br>
+<br>
+</u>If you see this error while using the ibtool:<br>
+<u></u>xcode-select: error: tool 'ibtool' requires Xcode, but active
+developer directory '/Library/Developer/CommandLineTools' is a
+command line tools instance<br>
+<br>
+Run this command to fix this problem:<br>
+sudo xcode-select -s /Applications/Xcode.app/Contents/Developer<br>
+<br>
+<br>
+<u></u>
+<p><u>How the Program Works</u></p>
+<p>The root level of the nib file contains four items, File's Owner,
+First Responder, Application, and the window we created. The Nib
+method InstantiateWithOwnerTopLevelObjects() is used to get all
+the root level objects and place them into an array. The loop in
+the main() function is used to look thru each object in the array.
+If it finds an object that is of type NSWindow then we have found
+the window we created. <br>
+</p>
+<p>The button and the textfield are looked up by tag number, bound
+to local variables, and then setup for use.<br>
+</p>
+<p> </p>
+<title></title>
+<meta name="generator" content="LibreOffice 7.5.3.2 (MacOSX)">
+<style type="text/css">
+@page { size: 8.5in 11in; margin: 0.79in }
+p { line-height: 115%; margin-bottom: 0.1in; background: transparent }
+</style>
+</body>
+</html>
+
