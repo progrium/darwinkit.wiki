@@ -13,3 +13,4 @@ Welcome to the macdriver wiki! Please contribute!
  * [Maintainers Guide](MaintainersGuide)
  * [Introduction to DarwinKit](https://github.com/progrium/macdriver/wiki/Introduction-to-DarwinKit)
  * [How to use nib files with DarwinKit](https://github.com/progrium/macdriver/wiki/How-to-use-nib-files-with-DarwinKit)
+ * [Issues with NSError and other arguments using pointer to pointer types](https://github.com/progrium/macdriver/wiki/Issues-with-NSError-and-other-arguments-using-pointer-to-pointer-types)
