@@ -1,7 +1,3 @@
-<head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8">
-</head>
-<body>
 Before commit 6a98f82 method parameters that used a pointer to a
 pointer type did not work. After this commit support for using
 pointer to pointer types can work. There is still one issue. All the
@@ -18,47 +14,38 @@ foundation.Error) and then pass the variable to the method by
 wrapping it in an unsafe.Pointer call (e.g
 unsafe.Pointer(&amp;myError)). <br>
 <br>
-<b>Function signature examples</b><br>
+<b>Examples</b><br>
 <u>Function signature generated before commit 6a98f82:</u><br>
-func NewXMLDocumentWithXMLStringOptionsError(string_ string, mask
-XMLNodeOptions, error IError) XMLDocument<br>
-<br>
+`func NewXMLDocumentWithXMLStringOptionsError(string_ string, mask XMLNodeOptions, error IError) XMLDocument`
+<br><br>
 <u>Function signature generated after commit 6a98f82:</u><br>
-func NewXMLDocumentWithXMLStringOptionsError(string_ string, mask
-XMLNodeOptions, error unsafe.Pointer) XMLDocument<br>
+`func NewXMLDocumentWithXMLStringOptionsError(string_ string, mask XMLNodeOptions, error unsafe.Pointer) XMLDocument`<br>
 <br>
 <u>Original Objective-C function signature:</u><br>
-- (instancetype)initWithXMLString:(NSString *)string <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-options:(NSXMLNodeOptions)mask <br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-error:(NSError * _Nullable *)error;<br>
-<br>
-<u>Example error message when trying to compile a program using an outdated
+`- (instancetype)initWithXMLString:(NSString *)string options:(NSXMLNodeOptions)mask error:(NSError * _Nullable *)error;`
+<br><br>
+<u>Error message when trying to compile a program using an outdated
 function signature:</u><br>
-./xmltest.go:34:63: cannot use unsafe.Pointer(&amp;myError) (value
+`./xmltest.go:34:63: cannot use unsafe.Pointer(&amp;myError) (value
 of type unsafe.Pointer) as foundation.IError value in argument to
 f.NewXMLDocumentWithXMLStringOptionsError: unsafe.Pointer does not
-implement foundation.IError (missing method Autorelease)<br>
+implement foundation.IError (missing method Autorelease)`<br>
 <br>
 <br>
 These steps will help fix the problem. It assumes you are using a
 git repo and it is at commit 6a98f82 or newer. If you are not then
 simply download the most recent version of MacDriver or run 'git
-pull'. Then follow these directions:<br>
-<br>
+pull'. Then follow these directions:
 <ol>
 <li>cd to your MacDriver folder.</li>
 <li>Run this command: make generate/symbols.zip</li>
-<li>Run this command: go generate ./macos/&lt;framework name&gt;</li>
+<li>Run this command: > go generate ./macos/&lt;framework name&gt;</li>
 </ol>
-<br>
 &lt;framework name&gt; can be any folder name in the macos folder.<br>
 Example: go generate ./macos/foundation<br>
 &nbsp;<br>
 Now you should be able to use all methods in the framework that use
-a pointer to pointer type.<br>
-<br>
+a pointer to pointer type.
 If everything is working this test program should pass both tests.<br>
 <u><br>
 How to run this program</u><br>
