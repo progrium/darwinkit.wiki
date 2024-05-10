@@ -25,7 +25,7 @@ XMLNodeOptions, error IError) XMLDocument<br>
 <br>
 <u>Function signature generated after commit 6a98f82:</u><br>
 func NewXMLDocumentWithXMLStringOptionsError(string_ string, mask
-XMLNodeOptions, error unsafe.Pointer) XMLDocument {<br>
+XMLNodeOptions, error unsafe.Pointer) XMLDocument<br>
 <br>
 <u>Original Objective-C function signature:</u><br>
 - (instancetype)initWithXMLString:(NSString *)string <br>
