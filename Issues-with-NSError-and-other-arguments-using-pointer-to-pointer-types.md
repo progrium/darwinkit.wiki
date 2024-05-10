@@ -34,7 +34,7 @@ options:(NSXMLNodeOptions)mask <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 error:(NSError * _Nullable *)error;<br>
 <br>
-<u>Error message when trying to compile a program using outdated
+<u>Example error message when trying to compile a program using an outdated
 function signature:</u><br>
 ./xmltest.go:34:63: cannot use unsafe.Pointer(&amp;myError) (value
 of type unsafe.Pointer) as foundation.IError value in argument to
