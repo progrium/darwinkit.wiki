@@ -1,9 +1,7 @@
-
 <head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 </head>
 <body>
-<br>
 Before commit 6a98f82 method parameters that used a pointer to a
 pointer type did not work. After this commit support for using
 pointer to pointer types can work. There is still one issue. All the
