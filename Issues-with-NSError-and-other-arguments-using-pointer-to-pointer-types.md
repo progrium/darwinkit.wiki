@@ -72,59 +72,44 @@ replace github.com/progrium/macdriver =&gt; &lt;path to your
 macdriver folder&gt;&nbsp; </li>
 <li>To run this program use: go run main.go</li>
 </ol>
-<br>
-// Description: test generating a NSError using the XMLDocument
-class<br>
-<br>
-package main<br>
-<br>
-import "fmt"<br>
-import f "github.com/progrium/macdriver/macos/foundation"<br>
-import "unsafe"<br>
-<br>
-<br>
-func main() {<br>
-&nbsp;&nbsp; &nbsp;testWithProblem()<br>
-&nbsp;&nbsp; &nbsp;testWithoutProblem()<br>
-}<br>
-<br>
-// Use a bad string to try to make a XML document. It should fail to
-create one.<br>
-func testWithProblem() {<br>
-&nbsp;&nbsp; &nbsp;inputStr := "BUG&lt;root&gt;&lt;element&gt;Some
-text&lt;/element&gt;&lt;/root&gt;"<br>
-&nbsp;&nbsp; &nbsp;options := f.XMLNodePreserveWhitespace<br>
-&nbsp;&nbsp; &nbsp;var myError f.Error<br>
-&nbsp;&nbsp;
-&nbsp;f.NewXMLDocumentWithXMLStringOptionsError(inputStr, options,
-unsafe.Pointer(&amp;myError))<br>
-&nbsp;&nbsp; &nbsp;if myError.IsNil() == false {<br>
-&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;fmt.Println("Testing with
-problem string...pass")<br>
-&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;//fmt.Printf("Error code: %d\t
-domain:%s\t&nbsp; userInfo:%s\n", myError.Code, myError.Domain,
-myError.UserInfo)<br>
-&nbsp;&nbsp; &nbsp;} else {<br>
-&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;fmt.Println("Testing with
-problem string...fail")<br>
-&nbsp;&nbsp; &nbsp;}<br>
-}<br>
-<br>
-// Use a good string to try to make a XML document. It should
-succeed<br>
-func testWithoutProblem() {<br>
-&nbsp;&nbsp; &nbsp;inputStr := "&lt;root&gt;&lt;element&gt;Some
-text&lt;/element&gt;&lt;/root&gt;"<br>
-&nbsp;&nbsp; &nbsp;options := f.XMLNodePreserveWhitespace<br>
-&nbsp;&nbsp; &nbsp;var myError f.Error<br>
-&nbsp;&nbsp;
-&nbsp;f.NewXMLDocumentWithXMLStringOptionsError(inputStr, options,
-unsafe.Pointer(&amp;myError))<br>
-&nbsp;&nbsp; &nbsp;if myError.IsNil() == true {<br>
-&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;fmt.Println("Testing with good
-string...pass")<br>
-&nbsp;&nbsp; &nbsp;} else {<br>
-&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;fmt.Println("Testing with good
-string...fail")<br>
-&nbsp;&nbsp; &nbsp;}<br>
-}
+
+	// Description: test generating a NSError using the XMLDocument class
+
+	package main
+
+	import "fmt"
+	import f "github.com/progrium/macdriver/macos/foundation"
+	import "unsafe"
+
+
+	func main() {
+		testWithProblem()
+		testWithoutProblem()
+	}
+
+	// Use a bad string to try to make a XML document. It should fail to create one.
+	func testWithProblem() {
+		inputStr := "BUG<root><element>Some text</element></root>"
+		options := f.XMLNodePreserveWhitespace
+		var myError f.Error
+		f.NewXMLDocumentWithXMLStringOptionsError(inputStr, options, unsafe.Pointer(&myError))
+		if myError.IsNil() == false {
+			fmt.Println("Testing with problem string...pass")
+			//fmt.Printf("Error code: %d\t domain:%s\t  userInfo:%s\n", myError.Code, myError.Domain, myError.UserInfo)
+		} else {
+			fmt.Println("Testing with problem string...fail")
+		}
+	}
+
+	// Use a good string to try to make a XML document. It should succeed
+	func testWithoutProblem() {
+		inputStr := "<root><element>Some text</element></root>"
+		options := f.XMLNodePreserveWhitespace
+		var myError f.Error
+		f.NewXMLDocumentWithXMLStringOptionsError(inputStr, options, unsafe.Pointer(&myError))
+		if myError.IsNil() == true {
+			fmt.Println("Testing with good string...pass")
+		} else {
+			fmt.Println("Testing with good string...fail")
+		}
+	}
