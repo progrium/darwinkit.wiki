@@ -39,7 +39,7 @@ pull'. Then follow these directions:
 <ol>
 <li>cd to your MacDriver folder.</li>
 <li>Run this command: make generate/symbols.zip</li>
-<li>Run this command: > go generate ./macos/&lt;framework name&gt;</li>
+<li>Run this command: go generate ./macos/&lt;framework name&gt;</li>
 </ol>
 &lt;framework name&gt; can be any folder name in the macos folder.<br>
 Example: go generate ./macos/foundation<br>
