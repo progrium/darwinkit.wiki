@@ -1,4 +1,4 @@
-Before commit 6a98f82 method parameters that used a pointer to a
+In MacDriver v0.5.0 before commit 6a98f82 method parameters that used a pointer to a
 pointer type did not work. After this commit support for using
 pointer to pointer types can work. There is still one issue. All the
 methods in all the classes were generated using the old code. So a
